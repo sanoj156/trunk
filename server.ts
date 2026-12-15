@@ -3678,6 +3678,12 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+// Serve Google AdSense ads.txt directly as plain text in both dev and production
+app.get('/ads.txt', (_req, res) => {
+  res.type('text/plain; charset=utf-8');
+  res.sendFile(path.resolve(__dirname, 'public', 'ads.txt'));
+});
+
 // Setup Vite in Dev or static in Prod
 async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
